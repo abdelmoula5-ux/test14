@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Azure 3D Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <canvas id="bg"></canvas>
+    <div class="container">
+        <h1>مرحباً بك في Quiz Pro</h1>
+        <p>اختر تحدياً وابدأ الآن</p>
+        <div id="quiz-list">جاري التحميل...</div>
+        <hr>
+        <button class="btn" onclick="window.location.href='/admin.html'">لوحة الأدمين</button>
+    </div>
+
+    <script>
+        // Three.js 3D Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#bg'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        
+        const geometry = new THREE.TorusGeometry(10, 3, 16, 100);
+        const material = new THREE.MeshBasicMaterial({ color: 0x0078d4, wireframe: true });
+        const torus = new THREE.Mesh(geometry, material);
+        scene.add(torus);
+        camera.position.z = 30;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            torus.rotation.x += 0.01; torus.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Load Quizzes
+        async function loadQuizzes() {
+            const res = await fetch('/api/quizzes');
+            const data = await res.json();
+            const list = document.getElementById('quiz-list');
+            list.innerHTML = data.map(q => `
+                <div class="card" onclick="window.location.href='/quiz.html?id=${q.id}'">
+                    <h3>${q.title}</h3>
+                    <p>نوع: ${q.type}</p>
+                </div>
+            `).join('');
+        }
+        loadQuizzes();
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+:root {
+    --glass: rgba(255, 255, 255, 0.1);
+    --primary: #0078d4;
+}
+body {
+    margin: 0; font-family: 'Segoe UI', sans-serif;
+    background: #020205; color: white; overflow-x: hidden;
+}
+#bg { position: fixed; top: 0; left: 0; z-index: -1; }
+.container {
+    max-width: 800px; margin: 50px auto; padding: 30px;
+    background: var(--glass); backdrop-filter: blur(15px);
+    border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
+}
+.card {
+    background: rgba(255,255,255,0.05); padding: 20px;
+    border-radius: 15px; margin-bottom: 15px; border: 1px solid transparent;
+    transition: 0.3s; cursor: pointer;
+}
+.card:hover { border-color: var(--primary); transform: scale(1.02); }
+.btn {
+    background: var(--primary); color: white; border: none;
+    padding: 10px 20px; border-radius: 8px; cursor: pointer;
+}
+input, textarea {
+    width: 100%; padding: 10px; margin: 10px 0;
+    background: rgba(0,0,0,0.3); border: 1px solid #444; color: white; border-radius: 5px;
+}
